@@ -11,12 +11,13 @@ model User {
   id        String   @id @default(cuid())
   name      String
   whatsapp  String
+  image     String?
   createdAt DateTime @default(now())
 
-  createdTopics   Topic[]
-  createdOptions  VoteOption[]
-  votes           VoteUser[]
-  comments        Comment[]
+  createdTopics  Topic[]
+  createdOptions VoteOption[]
+  votes          VoteUser[]
+  comments       Comment[]
 
   @@map("users")
 }
