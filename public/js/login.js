@@ -25,7 +25,7 @@ async function loadPredefinedUsers() {
             >
                 <div class="flex items-center">
                     <div class="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center mr-3 group-hover:bg-blue-100">
-                        <i class="fas fa-user text-gray-500 group-hover:text-blue-600"></i>
+                        <img src="${user.image}" class="fas fa-user text-gray-500 group-hover:text-blue-600"/>
                     </div>
                     <div>
                         <div class="font-medium text-gray-900">${user.name}</div>

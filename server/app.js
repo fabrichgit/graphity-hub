@@ -208,10 +208,10 @@ app.post('/api/comments', async (req, res) => {
 // Default predefined users
 app.get('/api/predefined-users', (req, res) => {
   const predefinedUsers = [
-    { name: "+2347037437412", whatsapp: "+2347037437412" },
-    { name: "Ezgraphix Academy", whatsapp: "+2347026644970" },
-    { name: "Ábdûl Sømød", whatsapp: "+2347018365475" },
-    { name: "Fabrich", whatsapp: "+261382397168" }
+    { name: "+2347037437412", whatsapp: "+2347037437412", image: "https://media-jnb2-1.cdn.whatsapp.net/v/t61.24694-24/505264084_24431055679825918_6343255123760373651_n.jpg?ccb=11-4&oh=01_Q5Aa2QELVVD-k1fC6XFgbCrZTXQB3OJuH5nL22k3TY__zzaIjQ&oe=68BBD070&_nc_sid=5e03e0&_nc_cat=106" },
+    { name: "Ezgraphix Academy", whatsapp: "+2347026644970", image: "https://media-jnb2-1.cdn.whatsapp.net/v/t61.24694-24/516520962_775012251599358_9084915146278415820_n.jpg?ccb=11-4&oh=01_Q5Aa2QGuFQNRjKcbKLMjKGr1hsI-virSsv5XTGkDOC0jQBQlmg&oe=68BBD315&_nc_sid=5e03e0&_nc_cat=108" },
+    { name: "Ábdûl Sømød", whatsapp: "+2347018365475", image: "https://media-jnb2-1.cdn.whatsapp.net/v/t61.24694-24/491870603_1449711186347828_1394281093428737886_n.jpg?ccb=11-4&oh=01_Q5Aa2QHWMaZHUrui0Ak19oM__NZkhhn3vfcye5xYR0j6Tb6GKg&oe=68BBE78A&_nc_sid=5e03e0&_nc_cat=103" },
+    { name: "Fabrich", whatsapp: "+261382397168", image: "https://media-jnb2-1.cdn.whatsapp.net/v/t61.24694-24/485469609_1226607185470528_477798833721073605_n.jpg?ccb=11-4&oh=01_Q5Aa2QHAq6ICxbJdBeCQEW5cOFI5zw4CieMVeWxu7mGoO-t4fA&oe=68BBF46F&_nc_sid=5e03e0&_nc_cat=106" },
   ];
   res.json(predefinedUsers);
 });
