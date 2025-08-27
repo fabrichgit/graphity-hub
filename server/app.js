@@ -208,10 +208,10 @@ app.post('/api/comments', async (req, res) => {
 // Default predefined users
 app.get('/api/predefined-users', (req, res) => {
   const predefinedUsers = [
-    { name: "Alice Martin", whatsapp: "+33612345678" },
-    { name: "Bob Dupont", whatsapp: "+33687654321" },
-    { name: "Claire Moreau", whatsapp: "+33645123789" },
-    { name: "David Bernard", whatsapp: "+33698765432" }
+    { name: "+2347037437412", whatsapp: "+2347037437412" },
+    { name: "Ezgraphix Academy", whatsapp: "+2347026644970" },
+    { name: "Ábdûl Sømød", whatsapp: "+2347018365475" },
+    { name: "Fabrich", whatsapp: "+261382397168" }
   ];
   res.json(predefinedUsers);
 });
