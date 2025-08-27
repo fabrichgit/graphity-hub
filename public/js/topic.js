@@ -96,10 +96,10 @@ async function loadTopic(topicId) {
                 <div class="w-24 h-24 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
                     <i class="fas fa-exclamation-triangle text-red-600 text-3xl"></i>
                 </div>
-                <h3 class="text-xl font-semibold text-gray-600 mb-2">Discussion introuvable</h3>
-                <p class="text-gray-500 mb-6">Cette discussion n'existe pas ou a été supprimée</p>
+                <h3 class="text-xl font-semibold text-gray-600 mb-2">Discussion not found</h3>
+                <p class="text-gray-500 mb-6">Discussion do not exist or deleted</p>
                 <a href="/home" class="bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-lg transition-colors">
-                    Retour à l'accueil
+                    back Home
                 </a>
             </div>
         `;
@@ -127,8 +127,8 @@ function renderVoteOptions(voteOptions) {
                 <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
                     <i class="fas fa-vote-yea text-gray-400 text-2xl"></i>
                 </div>
-                <h3 class="text-lg font-semibold text-gray-600 mb-2">Aucune option de vote</h3>
-                <p class="text-gray-500 mb-4">Créez la première option pour commencer le vote</p>
+                <h3 class="text-lg font-semibold text-gray-600 mb-2">No vote option</h3>
+                <p class="text-gray-500 mb-4">Create first an Option to get started</p>
             </div>
         `;
         return;
@@ -232,20 +232,20 @@ function renderVoteOptions(voteOptions) {
 
 function renderVotersList(likes, dislikes) {
     if (likes.length === 0 && dislikes.length === 0) {
-        return '<p class="text-sm text-gray-500 mb-4">Aucun vote pour le moment</p>';
+        return '<p class="text-sm text-gray-500 mb-4">No vote for now</p>';
     }
     
     return `
         <div class="text-sm text-gray-600 mb-4">
             ${likes.length > 0 ? `
                 <div class="mb-2">
-                    <span class="text-green-600 font-medium">👍 Pour :</span>
+                    <span class="text-green-600 font-medium">👍 Up :</span>
                     ${likes.map(vote => vote.user.name).join(', ')}
                 </div>
             ` : ''}
             ${dislikes.length > 0 ? `
                 <div>
-                    <span class="text-red-600 font-medium">👎 Contre :</span>
+                    <span class="text-red-600 font-medium">👎 Down :</span>
                     ${dislikes.map(vote => vote.user.name).join(', ')}
                 </div>
             ` : ''}

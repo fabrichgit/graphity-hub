@@ -71,7 +71,7 @@ async function loadTopics() {
                 <div class="text-red-600 mb-2">
                     <i class="fas fa-exclamation-triangle text-2xl"></i>
                 </div>
-                <p class="text-red-600">Erreur lors du chargement des discussions</p>
+                <p class="text-red-600">Error while loading discussions</p>
             </div>
         `;
     }
@@ -108,11 +108,11 @@ function renderTopics(topics) {
                             </div>
                             <div class="flex items-center">
                                 <i class="fas fa-vote-yea mr-1"></i>
-                                ${voteCount} votes
+                                ${voteCount} vote
                             </div>
                             <div class="flex items-center">
                                 <i class="fas fa-comment mr-1"></i>
-                                ${commentCount} commentaires
+                                ${commentCount} comments
                             </div>
                         </div>
                         
@@ -120,7 +120,7 @@ function renderTopics(topics) {
                             href="/topic/${topic.id}" 
                             class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200"
                         >
-                            Voir
+                            enter
                         </a>
                     </div>
                 </div>
