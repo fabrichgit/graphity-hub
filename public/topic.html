@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TeamDecision - Discussion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <a href="/home" class="text-blue-600 hover:text-blue-700 transition-colors">
+                        <i class="fas fa-arrow-left text-xl"></i>
+                    </a>
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center">
+                            <i class="fas fa-users text-white"></i>
+                        </div>
+                        <h1 class="text-2xl font-bold text-gray-900">TeamDecision</h1>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span id="currentUser" class="text-gray-600"></span>
+                    <button id="logoutBtn" class="text-red-600 hover:text-red-700 transition-colors">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container mx-auto px-4 py-8">
+        <!-- Loading -->
+        <div id="loading" class="text-center py-8">
+            <div class="inline-flex items-center">
+                <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mr-3"></div>
+                <span class="text-gray-600">Chargement de la discussion...</span>
+            </div>
+        </div>
+
+        <!-- Topic Content -->
+        <div id="topicContent" class="hidden">
+            <!-- Topic Header -->
+            <div class="bg-white rounded-xl shadow-sm border p-8 mb-8">
+                <h2 id="topicTitle" class="text-3xl font-bold text-gray-900 mb-4"></h2>
+                <p id="topicDescription" class="text-lg text-gray-700 mb-4"></p>
+                <div id="topicContext" class="text-gray-600 mb-6"></div>
+                <div class="flex items-center text-sm text-gray-500">
+                    <i class="fas fa-user mr-2"></i>
+                    <span id="topicCreator"></span>
+                    <span class="mx-2">•</span>
+                    <i class="fas fa-clock mr-2"></i>
+                    <span id="topicDate"></span>
+                </div>
+            </div>
+
+            <!-- Vote Options -->
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-900">Options de vote</h3>
+                <button 
+                    id="createOptionBtn" 
+                    class="bg-green-600 hover:bg-green-700 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200 flex items-center space-x-2"
+                >
+                    <i class="fas fa-plus"></i>
+                    <span>Nouvelle option</span>
+                </button>
+            </div>
+
+            <div id="voteOptions" class="space-y-6 mb-8">
+                <!-- Vote options will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Option Modal -->
+    <div id="createOptionModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-xl shadow-xl max-w-md w-full">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-xl font-bold text-gray-900">Nouvelle option de vote</h3>
+                    <button id="closeOptionModal" class="text-gray-400 hover:text-gray-600 text-2xl">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <form id="createOptionForm" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Libellé de l'option *</label>
+                        <input 
+                            type="text" 
+                            name="label" 
+                            required
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                            placeholder="Ex: Adopter cette solution"
+                        >
+                    </div>
+                    
+                    <div class="flex space-x-4">
+                        <button 
+                            type="button" 
+                            id="cancelCreateOption"
+                            class="flex-1 py-3 px-4 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors"
+                        >
+                            Annuler
+                        </button>
+                        <button 
+                            type="submit"
+                            class="flex-1 py-3 px-4 bg-green-600 hover:bg-green-700 text-white rounded-lg transition-colors"
+                        >
+                            Créer
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vote Confirmation Modal -->
+    <div id="voteModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-xl shadow-xl max-w-md w-full">
+            <div class="p-6">
+                <h3 class="text-xl font-bold text-gray-900 mb-4">Confirmer votre vote</h3>
+                <p id="voteMessage" class="text-gray-600 mb-6"></p>
+                
+                <div class="flex space-x-4">
+                    <button 
+                        id="cancelVote"
+                        class="flex-1 py-3 px-4 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors"
+                    >
+                        Annuler
+                    </button>
+                    <button 
+                        id="confirmVote"
+                        class="flex-1 py-3 px-4 text-white rounded-lg transition-colors"
+                    >
+                        Confirmer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/topic.js"></script>
+</body>
+</html>

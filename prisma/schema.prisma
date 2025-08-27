@@ -1,0 +1,83 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  whatsapp  String
+  createdAt DateTime @default(now())
+
+  createdTopics   Topic[]
+  createdOptions  VoteOption[]
+  votes           VoteUser[]
+  comments        Comment[]
+
+  @@map("users")
+}
+
+model Topic {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  context     String
+  createdAt   DateTime @default(now())
+  createdBy   String
+
+  creator     User         @relation(fields: [createdBy], references: [id])
+  voteOptions VoteOption[]
+
+  @@map("topics")
+}
+
+model VoteOption {
+  id        String   @id @default(cuid())
+  label     String
+  topicId   String
+  createdBy String
+  createdAt DateTime @default(now())
+
+  topic    Topic      @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  creator  User       @relation(fields: [createdBy], references: [id])
+  votes    VoteUser[]
+  comments Comment[]
+
+  @@map("vote_options")
+}
+
+model VoteUser {
+  id           String   @id @default(cuid())
+  voteOptionId String
+  userId       String
+  type         VoteType
+  createdAt    DateTime @default(now())
+
+  voteOption VoteOption @relation(fields: [voteOptionId], references: [id], onDelete: Cascade)
+  user       User       @relation(fields: [userId], references: [id])
+
+  @@unique([voteOptionId, userId])
+  @@map("vote_users")
+}
+
+model Comment {
+  id        String   @id @default(cuid())
+  voteId    String
+  message   String
+  createdBy String
+  createdAt DateTime @default(now())
+
+  voteOption VoteOption @relation(fields: [voteId], references: [id], onDelete: Cascade)
+  creator    User       @relation(fields: [createdBy], references: [id])
+
+  @@map("comments")
+}
+
+enum VoteType {
+  like
+  dislike
+}
