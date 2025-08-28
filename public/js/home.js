@@ -36,8 +36,8 @@ document.addEventListener('DOMContentLoaded', function () {
                     
                     <div class="flex items-center justify-between">
                         <div class="flex flex-wrap items-center text-sm text-gray-500 gap-10">
-                            <div class="flex items-center">
-                                <img src="${topic.creator.image}" class="w-14 h-auto"/>
+                            <div class="flex items-center gap-4">
+                                <img src="${topic.creator.image}" class="w-14 h-auto rounded-full"/>
                                 <p>${topic.creator.name}</p>
                             </div>
                             <div class="flex items-center">
@@ -173,8 +173,8 @@ function renderTopics(topics) {
                     
                     <div class="flex items-center justify-between">
                         <div class="flex flex-wrap items-center text-sm text-gray-500 gap-10">
-                            <div class="flex items-center">
-                                <img src="${topic.creator.image}" class="w-14 h-auto"/>
+                            <div class="flex items-center gap-4">
+                                <img src="${topic.creator.image}" class="w-14 h-auto rounded-full"/>
                                 <p>${topic.creator.name}</p>
                             </div>
                             <div class="flex items-center">

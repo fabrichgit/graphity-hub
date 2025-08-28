@@ -143,14 +143,14 @@ app.post('/api/topics', async (req, res) => {
       },
     });
 
-// 🔥 Lancer un événement socket.io
-io.emit("topic:created", topic);
+    // 🔥 Lancer un événement socket.io
+    io.emit("topic:created", topic);
 
-res.json(topic);
+    res.json(topic);
   } catch (error) {
-  console.log(error);
-  res.status(500).json({ error: error.message });
-}
+    console.log(error);
+    res.status(500).json({ error: error.message });
+  }
 });
 
 // Vote Options
@@ -165,7 +165,17 @@ app.post('/api/vote-options', async (req, res) => {
       },
       include: {
         creator: true,
-        votes: true
+        votes: {
+          include: {
+            user: true
+          }
+        },
+        comments: {
+          include: {
+            creator: true
+          },
+          orderBy: { createdAt: 'desc' }
+        }
       }
     });
 
