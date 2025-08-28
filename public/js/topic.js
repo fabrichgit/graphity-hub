@@ -210,7 +210,7 @@ function renderVoteOptions(voteOptions) {
                         ${option.comments.map(comment => `
                             <div class="flex space-x-3">
                                 <div class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center flex-shrink-0">
-                                    <i class="fas fa-user text-gray-500 text-xs"></i>
+                                    <img src="${comment.creator.image}" class="fas fa-user text-gray-500 text-xs"></img>
                                 </div>
                                 <div class="flex-1">
                                     <div class="bg-gray-50 rounded-lg p-3">
@@ -316,7 +316,7 @@ window.handleAddComment = async function(event, optionId) {
 
 async function handleConfirmVote() {
     if (!currentVoteData) return;
-    
+
     try {
         const response = await fetch(`${API_BASE}/votes`, {
             method: 'POST',

@@ -21,7 +21,7 @@ async function loadPredefinedUsers() {
         container.innerHTML = users.map(user => `
             <button 
                 class="w-full p-4 text-left border border-gray-200 rounded-lg hover:border-blue-300 hover:bg-blue-50 transition-all duration-200 group"
-                onclick="loginWithPredefined('${user.name}', '${user.whatsapp}')"
+                onclick="loginWithPredefined('${user.name}', '${user.whatsapp}', '${user.image}')"
             >
                 <div class="flex items-center">
                     <div class="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center mr-3 group-hover:bg-blue-100">
@@ -57,7 +57,7 @@ function setupLoginForm() {
     });
 }
 
-async function loginUser(name, whatsapp) {
+async function loginUser(name, whatsapp, image = '') {
     const loading = document.getElementById('loading');
     loading.classList.remove('hidden');
     
@@ -67,7 +67,7 @@ async function loginUser(name, whatsapp) {
             headers: {
                 'Content-Type': 'application/json'
             },
-            body: JSON.stringify({ name, whatsapp })
+            body: JSON.stringify({ name, whatsapp, image })
         });
         
         if (!response.ok) {
@@ -89,6 +89,6 @@ async function loginUser(name, whatsapp) {
 }
 
 window.loginWithPredefined = loginWithPredefined;
-async function loginWithPredefined(name, whatsapp) {
-    await loginUser(name, whatsapp);
+async function loginWithPredefined(name, whatsapp, image) {
+    await loginUser(name, whatsapp, image);
 }

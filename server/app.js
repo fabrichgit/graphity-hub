@@ -3,13 +3,26 @@ import cors from 'cors';
 import { PrismaClient } from '@prisma/client';
 import path from 'path';
 import { fileURLToPath } from 'url';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+import { createServer } from 'http';
+import { Server } from 'socket.io';
 
 const app = express();
 const prisma = new PrismaClient();
 const PORT = process.env.PORT || 3000;
+
+const httpServer = createServer(app);
+const io = new Server(httpServer, {
+  cors: {
+    origin: "*",
+  }
+});
+
+io.on("connection", (socket) => {
+  console.log("Nouvelle connexion :", socket.id);
+});
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 // Middleware
 app.use(cors());
@@ -31,19 +44,19 @@ app.get('/api/users', async (req, res) => {
 
 app.post('/api/users', async (req, res) => {
   try {
-    const { name, whatsapp } = req.body;
-    
+    const { name, whatsapp, image } = req.body;
+
     // Check if user already exists
     let user = await prisma.user.findFirst({
       where: { name, whatsapp }
     });
-    
+
     if (!user) {
       user = await prisma.user.create({
-        data: { name, whatsapp }
+        data: { name, whatsapp, image: image || 'https://api.dicebear.com/9.x/adventurer/svg?seed=' + name }
       });
     }
-    
+
     res.json(user);
   } catch (error) {
     console.log(error);
@@ -97,11 +110,11 @@ app.get('/api/topics/:id', async (req, res) => {
         }
       }
     });
-    
+
     if (!topic) {
       return res.status(404).json({ error: 'Topic not found' });
     }
-    
+
     res.json(topic);
   } catch (error) {
     console.log(error);
@@ -120,14 +133,24 @@ app.post('/api/topics', async (req, res) => {
         createdBy
       },
       include: {
-        creator: true
-      }
+        creator: true,
+        voteOptions: {
+          include: {
+            votes: true,
+            comments: true
+          }
+        }
+      },
     });
-    res.json(topic);
+
+// 🔥 Lancer un événement socket.io
+io.emit("topic:created", topic);
+
+res.json(topic);
   } catch (error) {
-    console.log(error);
-    res.status(500).json({ error: error.message });
-  }
+  console.log(error);
+  res.status(500).json({ error: error.message });
+}
 });
 
 // Vote Options
@@ -145,6 +168,9 @@ app.post('/api/vote-options', async (req, res) => {
         votes: true
       }
     });
+
+    io.emit("voteOption:created", voteOption);
+
     res.json(voteOption);
   } catch (error) {
     console.log(error);
@@ -152,37 +178,34 @@ app.post('/api/vote-options', async (req, res) => {
   }
 });
 
+
 // Votes
 app.post('/api/votes', async (req, res) => {
   try {
     const { voteOptionId, userId, type } = req.body;
-    
-    // Delete existing vote if any
+
     await prisma.voteUser.deleteMany({
-      where: {
-        voteOptionId,
-        userId
-      }
+      where: { voteOptionId, userId }
     });
-    
-    // Create new vote
+
     const vote = await prisma.voteUser.create({
       data: {
         voteOptionId,
         userId,
         type
       },
-      include: {
-        user: true
-      }
+      include: { user: true }
     });
-    
+
+    io.emit("vote:created", vote);
+
     res.json(vote);
   } catch (error) {
     console.log(error);
     res.status(500).json({ error: error.message });
   }
 });
+
 
 // Comments
 app.post('/api/comments', async (req, res) => {
@@ -198,12 +221,16 @@ app.post('/api/comments', async (req, res) => {
         creator: true
       }
     });
+
+    io.emit("comment:created", comment);
+
     res.json(comment);
   } catch (error) {
     console.log(error);
     res.status(500).json({ error: error.message });
   }
 });
+
 
 // Default predefined users
 app.get('/api/predefined-users', (req, res) => {
@@ -229,8 +256,8 @@ app.get('/topic/:id', (req, res) => {
   res.sendFile(path.join(__dirname, '../public/topic.html'));
 });
 
-app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
+httpServer.listen(PORT, () => {
+  console.log(`🚀 Server running on http://localhost:${PORT}`);
 });
 
 // Graceful shutdown
